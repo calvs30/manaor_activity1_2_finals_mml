@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bible Verse Design</title>
+
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+    }
+
+    .container {
+        border: 1px solid black;
+        width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .verse-ref {
+        text-align: right;
+        font-weight: bold;
+        margin-top: 10px;
+        font-size: 1.1em;
+        color: #3b2f1a;
+    }
+
+    .bible-design {
+        background: radial-gradient(circle, #fffbf2 0%, #f2e6c9 100%);
+        border: 4px double #8b6b23; 
+        outline: 1px solid #d4af37;
+        outline-offset: -8px;
+        border-radius: 4px;
+        padding: 40px;
+        box-shadow: 
+            0 10px 30px rgba(0, 0, 0, 0.2), 
+            inset 0 0 100px rgba(212, 175, 55, 0.1);
+        font-family: "Crimson Text", "Georgia", serif;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .bible-design::before {
+        content: "♰"; 
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #2f1f02;
+        font-size: 2.5em;
+        opacity: 10;
+    }
+
+    .bible-text {
+        color: #2c2621;
+        font-size: 1.3em;
+        line-height: 1.8;
+        text-align: justify;
+        hyphens: auto;
+        padding-left: 25px;
+        background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        
+    }
+
+    .bible-text::first-letter {
+        float: left;
+        font-size: 3.5em;
+        line-height: 0.8;
+        padding-right: 10px;
+        padding-top: 4px;
+        color: #3b2f1a;
+        font-family: "Cinzel", serif;
+        font-weight: bold;
+    }
+
+    .add {
+        background-color: rgb(7, 184, 7);
+        color: white;
+        border: 1px solid rgb(7, 184, 7);
+        border-radius: 10px;
+        width: 200px;
+        height: 50px;
+        font-size: 1.2em;
+        margin: 10px;
+        cursor: pointer;
+    }
+
+    .remove {
+        background-color: rgb(184, 7, 7);
+        color: white;
+        border: 1px solid rgb(184, 7, 7);
+        border-radius: 10px;
+        width: 200px;
+        height: 50px;
+        font-size: 1.2em;
+        margin: 10px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+    <button onclick="addDesign()" class="add">Add Design</button>
+    <button onclick="removeDesign()" class="remove">Remove Design</button>
+
+    <div id="box" class="container">
+        <p id="verse">
+            "For I know the plans I have for you," declares the LORD, "plans to prosper you and 
+            not to harm you, plans to give you hope and a future"
+        </p>
+        <div class="verse-ref">- Jeremiah 29:11</div>
+    </div>
+
+    <script>
+
+        function addDesign() {
+            document.getElementById("box").classList.add("bible-design");
+            document.getElementById("verse").classList.add("bible-text");
+        }
+
+        function removeDesign() {
+            document.getElementById("box").classList.remove("bible-design");
+            document.getElementById("verse").classList.remove("bible-text");
+        }
+
+    </script>
+
+</body>
+</html>
